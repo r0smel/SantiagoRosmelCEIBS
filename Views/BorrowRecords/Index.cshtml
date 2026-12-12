@@ -1,0 +1,55 @@
+
+@model IEnumerable<InventoryMvcApp.Models.BorrowRecord>
+
+<div class="container mt-4">
+    <h2>Equipment Borrowing Records</h2>
+
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        + Borrow Equipment
+    </a>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Borrower</th>
+                <th>Equipment</th>
+                <th>Quantity</th>
+                <th>Borrow Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Borrower.FullName</td>
+                <td>@item.Equipment.ItemName</td>
+                <td>@item.Quantity</td>
+                <td>@item.BorrowDate.ToShortDateString()</td>
+                <td>
+                    @if (item.IsReturned)
+                    {
+                        <span class="badge bg-success">Returned</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">Borrowed</span>
+                    }
+                </td>
+                <td>
+                    @if (!item.IsReturned)
+                    {
+                        <form asp-action="Return" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-success btn-sm">
+                                Return Item
+                            </button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

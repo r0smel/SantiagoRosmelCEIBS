@@ -1,0 +1,80 @@
+
+@model IEnumerable<InventoryMvcApp.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipment Inventory";
+}
+
+<div class="container mt-4">
+    <h2>Campus Equipment Inventory</h2>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">+ Add Equipment</a>
+    </p>
+
+    <form asp-action="Index" method="get" class="row mb-3">
+        <div class="col-md-5">
+            <input type="text" name="searchString"
+                   value="@ViewBag.SearchString"
+                   class="form-control"
+                   placeholder="Search name or asset tag" />
+        </div>
+
+        <div class="col-md-4">
+            <select name="categoryId" class="form-select"
+                    asp-items="ViewBag.Categories">
+                <option value="">All Categories</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-dark">Search</button>
+            <a asp-action="Index" class="btn btn-secondary">Clear</a>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Asset Tag</th>
+                <th>Equipment</th>
+                <th>Brand</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Available</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AssetTag</td>
+                <td>@item.ItemName</td>
+                <td>@item.Brand</td>
+                <td>@item.Category?.Name</td>
+                <td>@item.TotalQuantity</td>
+                <td>@item.AvailableStock</td>
+                <td>
+                    @if (item.IsOperational)
+                    {
+                        <span class="badge bg-success">Operational</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Under Repair</span>
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-warning">Edit</a>
+
+                    <a asp-action="Delete" asp-route-id="@item.Id"
+                       class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
